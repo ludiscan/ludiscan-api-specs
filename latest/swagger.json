@@ -565,7 +565,7 @@
             "bearer": []
           }
         ],
-        "summary": "すべてのユーザーを取得",
+        "summary": "すべてのユーザーを取得（管理者のみ）",
         "tags": [
           "v0"
         ]
@@ -579,7 +579,7 @@
             "name": "q",
             "required": true,
             "in": "query",
-            "description": "検索クエリ（メールアドレスまたは名前）",
+            "description": "検索クエリ（メールアドレスまたは名前・2文字以上）",
             "schema": {
               "type": "string"
             }
@@ -593,7 +593,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/UserResponseDto"
+                    "$ref": "#/components/schemas/UserSuggestionResponseDto"
                   }
                 }
               }
@@ -615,7 +615,7 @@
             "bearer": []
           }
         ],
-        "summary": "ユーザーを検索",
+        "summary": "ユーザーを検索（メンバー招待サジェスト用・最小情報のみ返却）",
         "tags": [
           "v0"
         ]
@@ -704,7 +704,7 @@
             "bearer": []
           }
         ],
-        "summary": "特定のユーザーを取得",
+        "summary": "特定のユーザーを取得（管理者のみ）",
         "tags": [
           "v0"
         ]
@@ -745,7 +745,7 @@
             "bearer": []
           }
         ],
-        "summary": "ユーザーを削除",
+        "summary": "ユーザーを削除（管理者のみ）",
         "tags": [
           "v0"
         ]
@@ -805,7 +805,7 @@
             "bearer": []
           }
         ],
-        "summary": "ユーザーのロールを更新",
+        "summary": "ユーザーのロールを更新（管理者のみ）",
         "tags": [
           "v0"
         ]
@@ -8654,7 +8654,7 @@
   "info": {
     "title": "Ludiscan API Documentation",
     "description": "Ludiscan API for game analytics and session tracking",
-    "version": "1.51.0",
+    "version": "1.52.0",
     "contact": {}
   },
   "tags": [],
@@ -8792,6 +8792,25 @@
           "role"
         ]
       },
+      "UserSuggestionResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "name"
+        ]
+      },
       "UpdatePasswordDto": {
         "type": "object",
         "properties": {
@@ -8817,7 +8836,11 @@
         "properties": {
           "role": {
             "type": "string",
-            "description": "ユーザーの新しいロール (例: user, admin)",
+            "description": "ユーザーの新しいロール",
+            "enum": [
+              "user",
+              "admin"
+            ],
             "example": "admin"
           }
         },
