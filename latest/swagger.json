@@ -4663,6 +4663,9 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Session not found in the project"
           }
         },
         "security": [
@@ -5338,6 +5341,9 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Session not found in the project"
           }
         },
         "security": [
@@ -5675,6 +5681,9 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Session not found in the project"
           }
         },
         "security": [
@@ -6956,6 +6965,9 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Session not found in the project"
           }
         },
         "security": [
@@ -7097,6 +7109,9 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Session not found in the project"
           }
         },
         "security": [
@@ -8654,7 +8669,7 @@
   "info": {
     "title": "Ludiscan API Documentation",
     "description": "Ludiscan API for game analytics and session tracking",
-    "version": "1.54.2",
+    "version": "1.54.3",
     "contact": {}
   },
   "tags": [],
